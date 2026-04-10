@@ -21,10 +21,10 @@ actor {
   // ── Types ──────────────────────────────────────────────────────────────────
 
   type UserRole = {
-    #superAdmin;
-    #admin;
-    #moderator;
-    #member;
+    #directorship;
+    #administration;
+    #moderation;
+    #Development;
     #recruit;
   };
 
