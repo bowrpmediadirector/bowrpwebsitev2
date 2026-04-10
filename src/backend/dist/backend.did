@@ -1,0 +1,145 @@
+type UserRole__1 = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRole = 
+ variant {
+   admin;
+   member;
+   moderator;
+   recruit;
+   superAdmin;
+ };
+type UserProfile = 
+ record {
+   inGameName: text;
+   name: text;
+ };
+type UserInfo = 
+ record {
+   "principal": principal;
+   profile: opt UserProfile;
+   role: UserRole;
+ };
+type UserId = principal;
+type UserApprovalInfo = 
+ record {
+   "principal": principal;
+   status: ApprovalStatus;
+ };
+type Timestamp = int;
+type SuggestionStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type Suggestion = 
+ record {
+   adminNote: text;
+   description: text;
+   id: nat;
+   status: SuggestionStatus;
+   submitter: UserId;
+   timestamp: Timestamp;
+   title: text;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok;
+ };
+type DiscordConfig = 
+ record {
+   alertWebhookUrl: text;
+   botToken: text;
+   notificationWebhookUrl: text;
+   serverId: text;
+ };
+type AuditEntry = 
+ record {
+   action: text;
+   details: text;
+   "principal": UserId;
+   timestamp: Timestamp;
+ };
+type ApprovalStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type ApplicationStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type Application = 
+ record {
+   createdBy: principal;
+   id: nat;
+   inGameName: text;
+   name: text;
+   reasonForJoining: text;
+   roleplayExperience: text;
+   status: ApplicationStatus;
+ };
+type AccessViolation = 
+ record {
+   ipHint: text;
+   pagePath: text;
+   "principal": UserId;
+   timestamp: Timestamp;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  adminPasswordSet: () -> (bool) query;
+  approveApplication: (applicationId: nat) -> ();
+  approveSuggestion: (id: nat, note: text) -> (Result);
+  assignCallerUserRole: (user: principal, role: UserRole__1) -> ();
+  getAccessViolations: () -> (vec AccessViolation) query;
+  getAllUsers: () -> (vec UserInfo) query;
+  getAuditLog: () -> (vec AuditEntry) query;
+  getCallerDiscordId: () -> (opt text) query;
+  getCallerRole: () -> (UserRole) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole__1) query;
+  getDiscordConfig: () -> (opt DiscordConfig) query;
+  getOwnApplicationStatus: () -> (opt Application) query;
+  getPendingApplications: () -> (vec Application) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  getUserRole: (user: principal) -> (UserRole) query;
+  isCallerAdmin: () -> (bool) query;
+  isCallerApproved: () -> (bool) query;
+  isMember: (user: principal) -> (bool) query;
+  linkDiscordAccount: (discordUserId: text) -> (Result_2);
+  listApprovals: () -> (vec UserApprovalInfo) query;
+  listSuggestions: () -> (vec Suggestion) query;
+  logAccessViolation: (pagePath: text) -> ();
+  rejectApplication: (applicationId: nat) -> ();
+  rejectSuggestion: (id: nat, note: text) -> (Result);
+  requestApproval: () -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  setAdminPassword: (newPassword: text) -> (Result);
+  setApproval: (user: principal, status: ApprovalStatus) -> ();
+  setDiscordConfig: (config: DiscordConfig) -> (Result);
+  setUserRole: (user: principal, role: UserRole) -> ();
+  submitApplication: (name: text, inGameName: text, roleplayExperience: 
+   text, reasonForJoining: text) -> ();
+  submitSuggestion: (title: text, description: text) -> (Result_1);
+  verifyAdminPassword: (password: text) -> (bool) query;
+  verifyDiscordLink: (discordUserId: text) -> (Result);
+}

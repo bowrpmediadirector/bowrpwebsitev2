@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Dark forest theme - always dark */
+    --background: 0.13 0.018 160;
+    --foreground: 0.96 0.004 100;
+    --card: 0.16 0.02 155;
+    --card-foreground: 0.96 0.004 100;
+    --popover: 0.18 0.02 155;
+    --popover-foreground: 0.96 0.004 100;
+    --primary: 0.7 0.115 75;
+    --primary-foreground: 0.13 0.018 160;
+    --secondary: 0.3 0.055 155;
+    --secondary-foreground: 0.96 0.004 100;
+    --muted: 0.2 0.018 155;
+    --muted-foreground: 0.72 0.018 140;
+    --accent: 0.7 0.115 75;
+    --accent-foreground: 0.13 0.018 160;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.24 0.02 155;
+    --input: 0.22 0.02 155;
+    --ring: 0.7 0.115 75;
+
+    /* Gold token */
+    --gold: 0.7 0.115 75;
+    --gold-light: 0.76 0.12 75;
+    --moss: 0.3 0.055 155;
+    --moss-dark: 0.22 0.04 155;
+    --forest-bg: 0.13 0.018 160;
+    --nav-bg: 0.14 0.018 160 / 0.82;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.16 0.02 155;
+    --sidebar-foreground: 0.96 0.004 100;
+    --sidebar-primary: 0.7 0.115 75;
+    --sidebar-primary-foreground: 0.13 0.018 160;
+    --sidebar-accent: 0.2 0.018 155;
+    --sidebar-accent-foreground: 0.96 0.004 100;
+    --sidebar-border: 0.24 0.02 155;
+    --sidebar-ring: 0.7 0.115 75;
+
+    /* Extended tokens for new features */
+    --success: 0.6 0.12 141;
+    --success-foreground: 0.985 0 0;
+    --warning: 0.77 0.15 67;
+    --warning-foreground: 0.13 0.018 160;
+    --info: 0.62 0.15 260;
+    --info-foreground: 0.985 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui,
+      sans-serif;
+  }
+
+  code {
+    font-family: "Geist Mono", monospace;
+  }
+}

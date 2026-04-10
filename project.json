@@ -1,0 +1,24 @@
+{
+  "overview": "Bear Open World Roleplay is the official website for an Emergency Response: Liberty County community on Roblox. It features a member application system, admin management panel, public suggestions board, and Owner Panel with Discord bot integration for notifications and role-based access control.",
+  "features": [
+    "Discord account linking with role sync to site access levels",
+    "Public Suggestions page for logged-in users",
+    "Admin Panel with applications, suggestions, and user management tabs",
+    "Owner Panel (Super Admin only) with Discord bot configuration, audit log, and system settings",
+    "Unauthorized access detection and Discord webhook alerts",
+    "Admin Panel secondary password protection",
+    "Discord webhook notifications for new applications and suggestions",
+    "5-level role system: Super Admin, Admin, Moderator, Member, Recruit"
+  ],
+  "category": "community",
+  "tags": [
+    "roblox",
+    "erlc",
+    "discord",
+    "admin-panel",
+    "roleplay",
+    "community",
+    "suggestions"
+  ],
+  "last_updated": "2026-04-10T08:26:11.252Z"
+}

@@ -1,0 +1,172 @@
+// Version: 1.0.0
+type AccessViolation__154704588 =
+  {
+    ipHint : Text;
+    pagePath : Text;
+    principal : UserId__158757552;
+    timestamp : Timestamp__301639476
+  };
+type ApplicationStatus__938853177 = {#approved; #pending; #rejected};
+type Application__105452881 =
+  {
+    createdBy : Principal;
+    id : Nat;
+    inGameName : Text;
+    name : Text;
+    reasonForJoining : Text;
+    roleplayExperience : Text;
+    status : ApplicationStatus__938853177
+  };
+type ApprovalStatus__575141016 = {#approved; #pending; #rejected};
+type AuditEntry__60967837 =
+  {
+    action : Text;
+    details : Text;
+    principal : UserId__158757552;
+    timestamp : Timestamp__301639476
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DiscordConfig__1059888825 =
+  {
+    alertWebhookUrl : Text;
+    botToken : Text;
+    notificationWebhookUrl : Text;
+    serverId : Text
+  };
+type DiscordLink__739363095 =
+  {
+    discordUserId : Text;
+    principal : UserId__158757552;
+    timestamp : Timestamp__301639476;
+    verificationCode : Text;
+    verified : Bool
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type SuggestionStatus__41087290 = {#approved; #pending; #rejected};
+type Suggestion__998070219 =
+  {
+    adminNote : Text;
+    description : Text;
+    id : Nat;
+    status : SuggestionStatus__41087290;
+    submitter : UserId__158757552;
+    timestamp : Timestamp__301639476;
+    title : Text
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserProfile__491224006 = {inGameName : Text; name : Text};
+type UserRole__1054455867 = {#admin; #guest; #user};
+type UserRole__599675725 =
+  {#admin; #member; #moderator; #recruit; #superAdmin};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable accessViolations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AccessViolation__154704588]];
+      var elementIndex : Nat__490723111
+    };
+  stable applications :
+    {
+      var root : Node__46230540<Nat, Application__105452881>;
+      var size : Nat__490723111
+    };
+  stable auditLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AuditEntry__60967837]];
+      var elementIndex : Nat__490723111
+    };
+  stable discordConfigStore :
+    {
+      var root : Node__46230540<Text, DiscordConfig__1059888825>;
+      var size : Nat__490723111
+    };
+  stable discordLinks :
+    {
+      var root : Node__46230540<Principal, DiscordLink__739363095>;
+      var size : Nat__490723111
+    };
+  stable ic :
+    actor {
+      http_request :
+        shared {
+                 body : ?Blob;
+                 headers : [{name : Text; value : Text}];
+                 is_replicated : ?Bool;
+                 max_response_bytes : ?Nat64;
+                 method : {#get; #head; #post};
+                 transform :
+                   ?{
+                      context : Blob;
+                      function :
+                        shared query {
+                                       context : Blob;
+                                       response :
+                                         {
+                                           body : Blob;
+                                           headers :
+                                             [{name : Text; value : Text}];
+                                           status : Nat
+                                         }
+                                     } ->
+                          async
+                            {
+                              body : Blob;
+                              headers : [{name : Text; value : Text}];
+                              status : Nat
+                            }
+                    };
+                 url : Text
+               } ->
+          async
+            {
+              body : Blob;
+              headers : [{name : Text; value : Text}];
+              status : Nat
+            };
+      raw_rand : shared () -> async Blob
+    };
+  stable var nextId : Nat;
+  stable nextSuggestionId : [var Nat];
+  stable passwordStore :
+    {var root : Node__46230540<Text, Text>; var size : Nat__490723111};
+  stable pendingVerificationCodes :
+    {var root : Node__46230540<Text, Principal>; var size : Nat__490723111};
+  stable suggestions :
+    {
+      var root : Node__46230540<Nat, Suggestion__998070219>;
+      var size : Nat__490723111
+    };
+  stable userApprovalState :
+    {
+      var approvalStatus :
+        Map__605269027<Principal, ApprovalStatus__575141016>
+    };
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__491224006>;
+      var size : Nat__490723111
+    };
+  stable userRoles :
+    {
+      var root : Node__46230540<Principal, UserRole__599675725>;
+      var size : Nat__490723111
+    }
+};
